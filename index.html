@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Repository Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        @media print {
+            .no-print {
+                display: none;
+            }
+            body {
+                margin: 0;
+                padding: 0;
+            }
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+        }
+        
+        .bash-prefix::before {
+            content: '$ ';
+            color: #22c55e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Download Button -->
+    <div class="no-print fixed top-4 right-4 z-50">
+        <button onclick="downloadPDF()" 
+                class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 
+                       text-white px-6 py-3 rounded-lg shadow-lg font-semibold transition-all">
+            📥 Download PDF
+        </button>
+    </div>
+
+    <!-- PDF Content -->
+    <div id="pdf-content" class="max-w-4xl mx-auto p-8">
+        
+        <!-- Cover Page -->
+        <div class="page-break min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-blue-600 to-purple-700 text-white -m-8 p-8">
+            <div class="text-center">
+                <h1 class="text-6xl font-bold mb-4">Git Repository</h1>
+                <h2 class="text-5xl font-bold mb-8">Complete Guide</h2>
+                <div class="w-32 h-1 bg-white mx-auto mb-8"></div>
+                <p class="text-2xl mb-4">Master Git from Setup to Deployment</p>
+                <p class="text-xl opacity-80">A Comprehensive Guide for Developers</p>
+                <div class="mt-16">
+                    <p class="text-lg">Version 1.0 | 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="page-break py-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 border-b-4 border-blue-600 pb-4">Table of Contents</h2>
+            <div class="space-y-3 text-lg">
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span>1. Prerequisites</span>
+                    <span class="text-gray-500">3</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span>2. Uploading to a NEW Repository</span>
+                    <span class="text-gray-500">4</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span>3. Uploading to an EXISTING Repository</span>
+                    <span class="text-gray-500">8</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span>4. Common Git Commands Reference</span>
+                    <span class="text-gray-500">12</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span>5. Best Practices</span>
+                    <span class="text-gray-500">15</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span>6. Troubleshooting Common Issues</span>
+                    <span class="text-gray-500">16</span>
+                </div>
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span>7. Quick Workflow Summary</span>
+                    <span class="text-gray-500">18</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prerequisites -->
+        <div class="page-break py-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 border-b-4 border-blue-600 pb-4">Prerequisites</h2>
+            <p class="text-gray-700 mb-6 text-lg">Before starting, ensure you have:</p>
+            
+            <div class="space-y-4">
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-lg">
+                    <h3 class="font-semibold text-xl text-gray-800 mb-2">✓ Git Installed</h3>
+                    <p class="text-gray-700 mb-3">Check if Git is installed on your system:</p>
+                    <div class="code-block">
+                        <span class="bash-prefix">git --version</span>
+                    </div>
+                </div>
+                
+                <div class="bg-purple-50 border-l-4 border-purple-600 p-6 rounded-r-lg">
+                    <h3 class="font-semibold text-xl text-gray-800 mb-2">✓ GitHub/GitLab/Bitbucket Account</h3>
+                    <p class="text-gray-700">Create an account on one of these platforms to host your repositories.</p>
+                </div>
+                
+                <div class="bg-green-50 border-l-4 border-green-600 p-6 rounded-r-lg">
+                    <h3 class="font-semibold text-xl text-gray-800 mb-2">✓ Project Ready</h3>
+                    <p class="text-gray-700">Have your project files organized in a local directory.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 1: NEW Repository -->
+        <div class="page-break py-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 border-b-4 border-blue-600 pb-4">Part 1: Uploading to a NEW Repository</h2>
+            
+            <div class="space-y-8">
+                <!-- Step 1 -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-4">Step 1: Create the Remote Repository</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li>Go to GitHub/GitLab/Bitbucket</li>
+                        <li>Click "New Repository" or "Create Repository"</li>
+                        <li>Choose a repository name</li>
+                        <li>Select public or private</li>
+                        <li><strong>Do NOT initialize</strong> with README, .gitignore, or license</li>
+                        <li>Click "Create Repository"</li>
+                    </ol>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-4">Step 2: Initialize Git Locally</h3>
+                    <p class="text-gray-700 mb-3">Navigate to your project directory:</p>
+                    <div class="code-block mb-4">
+                        <span class="bash-prefix">cd /path/to/your/project</span>
+                    </div>
+                    <p class="text-gray-700 mb-3">Initialize Git:</p>
+                    <div class="code-block">
+                        <span class="bash-prefix">git init</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-4">Step 3: Configure Git (if first time)</h3>
+                    <div class="code-block">
+                        <div><span class="bash-prefix">git config --global user.name "Your Name"</span></div>
+                        <div><span class="bash-prefix">git config --global user.email "your.email@example.com"</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue Part 1 -->
+        <div class="page-break py-12">
+            <div class="space-y-8">
+                <!-- Step 4 -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-4">Step 4: Create .gitignore</h3>
+                    <p class="text-gray-700 mb-3">Create a .gitignore file to exclude unnecessary files:</p>
+                    <div class="code-block">
+                        <div># Example .gitignore content</div>
+                        <div>node_modules/</div>
+                        <div>.env</div>
+                        <div>.DS_Store</div>
+                        <div>*.log</div>
+                        <div>dist/</div>
+                        <div>build/</div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-4">Step 5: Stage Your Files</h3>
+                    <p class="text-gray-700 mb-3">Add all files to staging:</p>
+                    <div class="code-block mb-4">
+                        <span class="bash-prefix">git add .</span>
+                    </div>
+                    <p class="text-gray-700 mb-3">Or add specific files:</p>
+                    <div class="code-block mb-4">
+                        <span class="bash-prefix">git add file1.txt file2.js</span>
+                    </div>
+                    <p class="text-gray-700 mb-3">Check status:</p>
+                    <div class="code-block">
+                        <span class="bash-prefix">git status</span>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-4">Step 6: Make Your First Commit</h3>
+                    <div class="code-block">
+                        <span class="bash-prefix">git commit -m "Initial commit"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue Part 1 Final Steps -->
+        <div class="page-break py-12">
+            <div class="space-y-8">
+                <!-- Step 7 -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-4">Step 7: Add Remote Repository</h3>
+                    <p class="text-gray-700 mb-3">Copy the repository URL from GitHub (HTTPS):</p>
+                    <div class="code-block mb-4">
+                        <span class="bash-prefix">git remote add origin https://github.com/username/repository-name.git</span>
+                    </div>
+                    <p class="text-gray-700 mb-3">Or for SSH:</p>
+                    <div class="code-block mb-4">
+                        <span class="bash-prefix">git remote add origin git@github.com:username/repository-name.git</span>
+                    </div>
+                    <p class="text-gray-700 mb-3">Verify remote:</p>
+                    <div class="code-block">
+                        <span class="bash-prefix">git remote -v</span>
+                    </div>
+                </div>
+
+                <!-- Step 8 -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-4">Step 8: Push to Remote</h3>
+                    <p class="text-gray-700 mb-3">Push your code to the main branch:</p>
+                    <div class="code-block">
+                        <div><span class="bash-prefix">git branch -M main</span></div>
+                        <div><span class="bash-prefix">git push -u origin main</span></div>
+                    </div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mt-4">
+                        <p class="text-gray-700"><strong>Note:</strong> -u sets upstream, so future pushes can be done with just <code class="bg-gray-200 px-2 py-1 rounded">git push</code></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 2: EXISTING Repository -->
+        <div class="page-break py-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 border-b-4 border-purple-600 pb-4">Part 2: Uploading to an EXISTING Repository</h2>
+            
+            <div class="space-y-8">
+                <!-- Scenario A -->
+                <div class="bg-purple-50 border-2 border-purple-300 rounded-lg p-6">
+                    <h3 class="text-2xl font-bold text-purple-700 mb-4">Scenario A: Clone and Add Your Project</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 mb-2">Step 1: Clone the Existing Repository</h4>
+                            <div class="code-block">
+                                <div><span class="bash-prefix">git clone https://github.com/username/existing-repo.git</span></div>
+                                <div><span class="bash-prefix">cd existing-repo</span></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 mb-2">Step 2: Copy Your Project Files</h4>
+                            <p class="text-gray-700">Copy your project files into the cloned directory (excluding any existing .git folder).</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 mb-2">Step 3: Stage, Commit, and Push</h4>
+                            <div class="code-block">
+                                <div><span class="bash-prefix">git add .</span></div>
+                                <div><span class="bash-prefix">git status</span>  # Review changes</div>
+                                <div><span class="bash-prefix">git commit -m "Add new project files"</span></div>
+                                <div><span class="bash-prefix">git push origin main</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scenario B -->
+        <div class="page-break py-12">
+            <div class="space-y-8">
+                <div class="bg-blue-50 border-2 border-blue-300 rounded-lg p-6">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4">Scenario B: Add Remote to Existing Local Git Project</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 mb-2">Step 1: Check Current Remotes</h4>
+                            <div class="code-block">
+                                <span class="bash-prefix">git remote -v</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 mb-2">Step 2: Add the Existing Repository as Remote</h4>
+                            <div class="code-block">
+                                <span class="bash-prefix">git remote add origin https://github.com/username/existing-repo.git</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 mb-2">Step 3: Fetch and Merge (if repo has existing content)</h4>
+                            <div class="code-block">
+                                <div><span class="bash-prefix">git fetch origin</span></div>
+                                <div><span class="bash-prefix">git merge origin/main --allow-unrelated-histories</span></div>
+                            </div>
+                            <p class="text-gray-700 mt-2">Handle any merge conflicts if they arise.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 mb-2">Step 4: Push Your Changes</h4>
+                            <div class="code-block">
+                                <span class="bash-prefix">git push -u origin main</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scenario C -->
+                <div class="bg-green-50 border-2 border-green-300 rounded-lg p-6">
+                    <h3 class="text-2xl font-bold text-green-700 mb-4">Scenario C: Push to a Different Branch</h3>
+                    <p class="text-gray-700 mb-3">If you want to keep your project separate:</p>
+                    <div class="code-block">
+                        <div><span class="bash-prefix">git checkout -b feature/my-project</span></div>
+                        <div><span class="bash-prefix">git add .</span></div>
+                        <div><span class="bash-prefix">git commit -m "Add my project"</span></div>
+                        <div><span class="bash-prefix">git push -u origin feature/my-project</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Commands -->
+        <div class="page-break py-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 border-b-4 border-green-600 pb-4">Common Git Commands Reference</h2>
+            
+            <div class="space-y-6">
+                <!-- Checking Status -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-green-600 mb-4">Checking Status</h3>
+                    <div class="code-block">
+                        <div><span class="bash-prefix">git status</span>                 # Check current status</div>
+                        <div><span class="bash-prefix">git log</span>                    # View commit history</div>
+                        <div><span class="bash-prefix">git log --oneline</span>          # Condensed commit history</div>
+                        <div><span class="bash-prefix">git diff</span>                   # See unstaged changes</div>
+                    </div>
+                </div>
+
+                <!-- Branching -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-green-600 mb-4">Branching</h3>
+                    <div class="code-block">
+                        <div><span class="bash-prefix">git branch</span>                 # List branches</div>
+                        <div><span class="bash-prefix">git branch branch-name</span>     # Create new branch</div>
+                        <div><span class="bash-prefix">git checkout branch-name</span>   # Switch branch</div>
+                        <div><span class="bash-prefix">git checkout -b new-branch</span> # Create and switch</div>
+                        <div><span class="bash-prefix">git merge branch-name</span>      # Merge branch into current</div>
+                    </div>
+                </div>
+
+                <!-- Updating and Syncing -->
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                    <h3 class="text-2xl font-bold text-green-600 mb-4">Updating and Syncing</h3>
+                    <div class="code-block">
+                        <div><span class="bash-prefix">git pull origin main</span>       # Fetch and merge changes</div>
+                        <div><span class="bash-prefix">git fetch origin</span>           # Download changes (no merge)</div>
+                        <div><span class="bash-prefix">git push origin main</span>       # Push to remote</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Undoing Changes -->
+        <div class="page-break py-12">
+            <div class="bg-white border-2 border-gray-200 rounded-lg p-6 shadow-sm">
+                <h3 class="text-2xl font-bold text-green-600 mb-4">Undoing Changes</h3>
+                <div class="code-block">
+                    <div><span class="bash-prefix">git reset HEAD file.txt</span>    # Unstage file</div>
+                    <div><span class="bash-prefix">git checkout -- file.txt</span>   # Discard local changes</div>
+                    <div><span class="bash-prefix">git revert commit-hash</span>     # Revert specific commit</div>
+                    <div><span class="bash-prefix">git reset --hard HEAD~1</span>    # Remove last commit (dangerous)</div>
+                </div>
+            </div>
+
+            <!-- Best Practices -->
+            <div class="mt-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-8 border-b-4 border-orange-600 pb-4">Best Practices</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-orange-50 border-l-4 border-orange-600 p-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">✓ Commit Often</h4>
+                        <p class="text-sm text-gray-700">Make small, logical commits with clear messages</p>
+                    </div>
+                    
+                    <div class="bg-orange-50 border-l-4 border-orange-600 p-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">✓ Clear Messages</h4>
+                        <p class="text-sm text-gray-700">Use present tense (e.g., "Add feature" not "Added")</p>
+                    </div>
+                    
+                    <div class="bg-orange-50 border-l-4 border-orange-600 p-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">✓ Pull Before Push</h4>
+                        <p class="text-sm text-gray-700">Always pull latest changes before pushing</p>
+                    </div>
+                    
+                    <div class="bg-orange-50 border-l-4 border-orange-600 p-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">✓ Use Branches</h4>
+                        <p class="text-sm text-gray-700">Create feature branches for new work</p>
+                    </div>
+                    
+                    <div class="bg-orange-50 border-l-4 border-orange-600 p-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">✓ Review Before Commit</h4>
+                        <p class="text-sm text-gray-700">Use git status and git diff before committing</p>
+                    </div>
+                    
+                    <div class="bg-orange-50 border-l-4 border-orange-600 p-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">✓ Keep .gitignore Updated</h4>
+                        <p class="text-sm text-gray-700">Don't commit sensitive data or dependencies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div class="page-break py-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 border-b-4 border-red-600 pb-4">Troubleshooting Common Issues</h2>
+            
+            <div class="space-y-6">
+                <div class="bg-red-50 border-2 border-red-300 rounded-lg p-6">
+                    <h3 class="text-xl font-bold text-red-700 mb-3">Issue: "fatal: remote origin already exists"</h3>
+                    <div class="code-block">
+                        <div><span class="bash-prefix">git remote remove origin</span></div>
+                        <div><span class="bash-prefix">git remote add origin &lt;new-url&gt;</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-red-50 border-2 border-red-300 rounded-lg p-6">
+                    <h3 class="text-xl font-bold text-red-700 mb-3">Issue: Push rejected (non-fast-forward)</h3>
+                    <div class="code-block">
+                        <div><span class="bash-prefix">git pull origin main --rebase</span></div>
+                        <div><span class="bash-prefix">git push origin main</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-red-50 border-2 border-red-300 rounded-lg p-6">
+                    <h3 class="text-xl font-bold text-red-700 mb-3">Issue: Accidentally committed sensitive data</h3>
+                    <p class="text-gray-700 mb-3">Remove from last commit:</p>
+                    <div class="code-block">
+                        <span class="bash-prefix">git reset HEAD~1</span>
+                    </div>
+                </div>
+
+                <div class="bg-red-50 border-2 border-red-300 rounded-lg p-6">
+                    <h3 class="text-xl font-bold text-red-700 mb-3">Issue: Wrong branch pushed</h3>
+                    <div class="code-block">
+                        <span class="bash-prefix">git push origin --delete wrong-branch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Workflow Summary -->
+        <div class="page-break py-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 border-b-4 border-indigo-600 pb-4">Quick Workflow Summary</h2>
+            
+            <div class="space-y-8">
+                <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg p-8 shadow-lg">
+                    <h3 class="text-3xl font-bold mb-4">For New Repository</h3>
+                    <div class="bg-blue-900/30 rounded-lg p-4 font-mono text-sm">
+                        <div>$ git init</div>
+                        <div>$ git add .</div>
+                        <div>$ git commit -m "Initial commit"</div>
+                        <div>$ git remote add origin &lt;repo-url&gt;</div>
+                        <div>$ git branch -M main</div>
+                        <div>$ git push -u origin main</div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg p-8 shadow-lg">
+                    <h3 class="text-3xl font-bold mb-4">For Existing Repository</h3>
+                    <div class="bg-purple-900/30 rounded-lg p-4 font-mono text-sm">
+                        <div>$ git clone &lt;repo-url&gt;</div>
+                        <div>$ cd repo-name</div>
+                        <div># Add your files</div>
+                        <div>$ git add .</div>
+                        <div>$ git commit -m "Add my changes"</div>
+                        <div>$ git push origin main</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <div class="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg p-6 inline-block">
+                    <p class="text-2xl font-bold">🎉 You're Ready to Git!</p>
+                    <p class="mt-2">Happy coding and version controlling!</p>
+                </div>
+            </div>
+        </div>
+
